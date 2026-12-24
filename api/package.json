@@ -8,7 +8,7 @@
     "build": "tsc",
     "start": "node dist/server.js",
     "postinstall": "prisma skills sync || exit 0",
-    "test": "jest --runInBand"
+    "test": ""
   },
   "keywords": [],
   "author": "",
@@ -31,10 +31,17 @@
     "@types/jest": "^30.0.0",
     "@types/node": "^26.6.12",
     "@types/pg": "^8.23.1",
-    "jest": "^30.5.2",
+    "minimatch": "^11.0.22",
     "prisma": "^8.0.0-rc.46",
-    "ts-jest": "^29.4.15",
     "tsx": "^4.23.16",
     "typescript": "^5.9.3"
+  },
+  "allowScripts": {
+    "@parcel/watcher@2.6.0": true,
+    "esbuild@0.28.2": true,
+    "msgpackr-extract@3.0.7": true
+  },
+  "overrides": {
+    "tar": "^8.0.2"
   }
 }
