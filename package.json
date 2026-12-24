@@ -1,0 +1,39 @@
+{
+  "name": "tableturn",
+  "version": "1.0.0",
+  "description": "Multi-tenant cafe ordering and kitchen management system for Kettle &amp; Crumb Cafes LLP – LogicVeda Internship.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "prepare": "husky",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TableTurn-LogicVeda-Internship/TableTurn.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/TableTurn-LogicVeda-Internship/TableTurn/issues"
+  },
+  "homepage": "https://github.com/TableTurn-LogicVeda-Internship/TableTurn#readme",
+  "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.15.1",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.1",
+    "prettier": "^3.10.3",
+    "typescript-eslint": "^8.77.0"
+  }
+}

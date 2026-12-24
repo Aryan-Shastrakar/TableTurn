@@ -1,0 +1,27 @@
+name: "Dependency review"
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  npm-audit:
+    name: npm audit (${{ matrix.pkg }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        pkg: [api, web]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: ${{ matrix.pkg }}/package-lock.json
+      - working-directory: ${{ matrix.pkg }}
+        run: npm ci
+      - working-directory: ${{ matrix.pkg }}
+        run: npm audit --omit=dev --audit-level=high
