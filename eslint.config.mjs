@@ -6,45 +6,50 @@ import tseslint from "typescript-eslint";
 import prettierConfig from "eslint-config-prettier";
 import { defineConfig, globalIgnores } from "eslint/config";
 
+const sharedTsRules = {
+  "@typescript-eslint/no-explicit-any": "warn",
+  "@typescript-eslint/no-unused-vars": ["error", { argsIgnorePattern: "^_" }],
+};
+
 export default defineConfig([
   globalIgnores([
-    "dist",
-    "build",
-    "coverage",
-    "node_modules",
+    "**/dist/**",
+    "**/build/**",
+    "**/coverage/**",
+    "**/node_modules/**",
     "api/.agents/**",
     "api/prisma/migrations/**",
   ]),
   {
-    files: ["web/**/*.{ts,tsx}", "**/*.{ts,tsx}"],
+    files: ["web/**/*.{ts,tsx}"],
     extends: [
       js.configs.recommended,
-      tseslint.configs.recommended,
+      ...tseslint.configs.recommended,
       reactHooks.configs.flat.recommended,
       reactRefresh.configs.vite,
     ],
     languageOptions: {
+      parser: tseslint.parser,
       ecmaVersion: 2022,
-      globals: {
-        ...globals.browser,
+      globals: { ...globals.browser },
+      parserOptions: {
+        tsconfigRootDir: import.meta.dirname,
       },
     },
-    rules: {
-      "@typescript-eslint/no-explicit-any": "warn",
-      "@typescript-eslint/no-unused-vars": [
-        "error",
-        { argsIgnorePattern: "^_" },
-      ],
-    },
+    rules: sharedTsRules,
   },
   {
     files: ["api/**/*.ts"],
+    extends: [js.configs.recommended, ...tseslint.configs.recommended],
     languageOptions: {
+      parser: tseslint.parser,
       ecmaVersion: 2022,
-      globals: {
-        ...globals.node,
+      globals: { ...globals.node },
+      parserOptions: {
+        tsconfigRootDir: import.meta.dirname,
       },
     },
+    rules: sharedTsRules,
   },
   prettierConfig,
 ]);
